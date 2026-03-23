@@ -1,3 +1,6 @@
+"use client";
+
+import Link from "next/link";
 import { Character } from "@/types/character";
 
 interface Props {
@@ -6,22 +9,29 @@ interface Props {
 
 export default function CharacterCard({ character }: Props) {
   return (
+    <Link href={`/character/${character.id}`}>
 
-    <div className="border rounded-lg p-4 shadow">
+      <div
+        style={{
+          border: "1px solid #ccc",
+          padding: "10px",
+          borderRadius: "10px",
+          cursor: "pointer"
+        }}
+      >
 
-      <img
-        src={character.image}
-        alt={character.name}
-        className="rounded"
-      />
+        <img
+          src={character.image}
+          alt={character.name}
+          style={{ width: "100%", borderRadius: "10px" }}
+        />
 
-      <h2 className="text-lg font-bold mt-2">
-        {character.name}
-      </h2>
+        <h2>{character.name}</h2>
+        <p>{character.species}</p>
+        <p>{character.status}</p>
 
-      <p>{character.species}</p>
-      <p>{character.status}</p>
+      </div>
 
-    </div>
+    </Link>
   );
 }
